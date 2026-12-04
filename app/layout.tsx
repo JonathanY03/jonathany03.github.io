@@ -2,6 +2,7 @@ import  "@/app/globals.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Header from "@/components/shared/Header";
+import Analytics from "@/components/shared/Analytics";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 		<html lang="en">
 			<head />
 			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`} >
+				<Analytics />
 				<Header />
 				<main className="pt-24">{children}</main>
 			</body>
