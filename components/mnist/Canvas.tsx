@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 
 interface DrawingCanvasProps {
     onChange?: (imageData: ImageData) => void;
