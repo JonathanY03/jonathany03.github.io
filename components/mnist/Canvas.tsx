@@ -92,7 +92,7 @@ const Canvas = ({ onChange, onClear, brushSize = 18 }: DrawingCanvasProps) => {
                 onPointerUp={stopDrawing}
                 onPointerCancel={stopDrawing}
                 onLostPointerCapture={stopDrawing}
-                className="w-full max-w-[280px] aspect-square rounded bg-black"
+                className="w-full max-w-[280px] aspect-square bg-black"
             />
             <button type="button" onClick={clearCanvas} className="rounded hover:underline text-left">Clear</button>
         </div>

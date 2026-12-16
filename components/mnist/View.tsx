@@ -29,7 +29,7 @@ const View = ({ imageData }: PixelPreviewProps) => {
                 ref={canvasRef}
                 width={28}
                 height={28}
-                className="w-[196px] h-[196px] rounded image-pixelated bg-black"
+                className="w-[196px] h-[196px] image-pixelated bg-black"
                 style={{ imageRendering: "pixelated" }}
             />
         </div>
