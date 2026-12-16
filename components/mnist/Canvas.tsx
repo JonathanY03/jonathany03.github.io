@@ -4,10 +4,11 @@ import { useRef } from "react";
 
 interface DrawingCanvasProps {
     onChange?: (imageData: ImageData) => void;
+    onClear?: () => void;
     brushSize?: number;
 }
 
-const Canvas = ({ onChange, brushSize = 18 }: DrawingCanvasProps) => {
+const Canvas = ({ onChange, onClear, brushSize = 18 }: DrawingCanvasProps) => {
 
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const drawingRef = useRef(false);
@@ -75,7 +76,7 @@ const Canvas = ({ onChange, brushSize = 18 }: DrawingCanvasProps) => {
         if (context && canvas) {
             context.fillStyle = "black";
             context.fillRect(0, 0, SIZE, SIZE);
-            onChange?.(context.getImageData(0, 0, SIZE, SIZE));
+            onClear?.();
         }
     };
 

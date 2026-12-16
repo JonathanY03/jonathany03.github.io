@@ -10,10 +10,15 @@ const View = ({ imageData }: PixelPreviewProps) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     useEffect(() => {
         const canvas = canvasRef.current;
-        if (canvas && imageData) {
+        if (canvas) {
             const context = canvas.getContext("2d");
             if (context) {
-                context.putImageData(imageData, 0, 0);
+                if (imageData) {
+                    context.putImageData(imageData, 0, 0);
+                } else {
+                    context.fillStyle = "black";
+                    context.fillRect(0, 0, canvas.width, canvas.height);
+                }
             };
         };
     }, [imageData]);
