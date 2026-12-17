@@ -1,10 +1,10 @@
 const API_URL = "https://n62fkghy4a.execute-api.us-east-2.amazonaws.com/default/visit";
 
 function getVisitorId(): string {
-    let visitorId = localStorage.getItem("JY03VisitorId");
+    let visitorId = localStorage.getItem("visitorId");
     if (!visitorId) {
         visitorId = crypto.randomUUID();
-        localStorage.setItem("JY03VisitorId", visitorId);
+        localStorage.setItem("visitorId", visitorId);
     }
     return visitorId;
 }
