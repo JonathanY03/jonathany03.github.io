@@ -7,8 +7,12 @@ const Page = () => {
             <div className="w-[80%]">
                 <h1 className="text-3xl mb-4 text-center">Projects</h1>
                 
+                <h2 className="text-2xl mb-2">AWS</h2>
+                <span className="mb-2 flex justify-between"><Link href="/projects/message-board" className="hover:underline"><h3 className="text-xl">Message Board</h3></Link><p>2026</p></span>
+                <p className="mb-2">A message board using AWS.</p>
+
                 <h2 className="text-2xl mb-2">Machine Learning</h2>
-                <span className="mb-2 flex justify-between"><Link href="/projects/machine-learning/digit-classifier" className="hover:underline"><h3 className="text-xl">MNIST Digit Classifier</h3></Link><p>2026</p></span>
+                <span className="mb-2 flex justify-between"><Link href="/projects/digit-classifier" className="hover:underline"><h3 className="text-xl">MNIST Digit Classifier</h3></Link><p>2026</p></span>
                 <p className="mb-2">Recreation and demo of my first machine learning project at The University of Toronto. A simple digit classifier trained on the MNIST hand-written digits dataset.</p>
                 
                 <h2 className="text-2xl mb-2">Cybersecurity</h2>
