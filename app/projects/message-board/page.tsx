@@ -8,7 +8,7 @@ interface Message {
     item_id: string;
     type: string;
     time: string;
-    visitor: string;
+    visitor: string; // TODO: maybe don't expose this in front-end (enforce this by removing in back-end)
     message: string;
     expires: number;
 }

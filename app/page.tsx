@@ -7,9 +7,9 @@ const Page = () => {
         <div className="flex flex-col items-center">
             <div className="w-[80%]">
                 <div className="mb-8 border-b pb-8">
-                    <h3 className="text-xl mb-2">Cybersecurity | Threat Intelligence | Security Operations</h3>
+                    <h3 className="text-xl mb-2">Security Operations | Incident Response | Digital Forensics</h3>
                     <h1 className="text-3xl mb-4">Hi, I'm Jonathan Yu</h1>
-                    <p className="mb-2">I focus on security operations, threat detection, and threat intelligence, with a background in cybersecurity and information security.</p>
+                    <p className="mb-2">I focus on SecOps, and DFIR, with a background in cybersecurity, threat intelligence, and information security.</p>
                     <div className="mt-4 flex flex-wrap gap-4">
                         <a href={LINKS.linkedin} target="blank" className="rounded-full border p-4 hover:underline">Connect on LinkedIn</a>
                         <a href={LINKS.github} target="blank" className="rounded-full border p-4 hover:underline">View GitHub</a>
