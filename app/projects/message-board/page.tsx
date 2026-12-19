@@ -1,16 +1,70 @@
 "use client";
 import { useState } from "react";
 
+const API_URL = "https://n62fkghy4a.execute-api.us-east-2.amazonaws.com/default/messageBoard";
+
+interface Message {
+    thread_id: string;
+    item_id: string;
+    type: string;
+    time: string;
+    visitor: string;
+    message: string;
+    expires: number;
+}
+
+function getVisitorId(): string {
+    let visitorId = localStorage.getItem("visitorId");
+    if (!visitorId) {
+        visitorId = crypto.randomUUID();
+        localStorage.setItem("visitorId", visitorId);
+    }
+    return visitorId;
+}
+
 const Page = () => {
     const [msg, setMsg] = useState<string>("");
+    const [messages, setMessages] = useState<Message[]>([]);
 
     const handleSetMsg = (value: string) => {
         if (value.length > 1024) return;
         setMsg(value);
     }
 
-    const handlePostMsg = () => {
+    const handlePostMsg = async () => {
+        if (msg.trim().length === 0) return;
+        if (msg.length > 1024) return;
+        try {
+            await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    action: "postMessage",
+                    visitor: getVisitorId(),
+                    message: msg
+                })
+            });
+            setMsg("");
+        } catch (error) {
+            console.error(error);
+        }
+    }
 
+    const handleGetMessages = async () => {
+        try {
+            const response = await fetch(API_URL, {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json"
+                }
+            });
+            const data = await response.json();
+            setMessages(data);
+        } catch (error) {
+            console.error(error);
+        }
     }
 
     return (
@@ -30,7 +84,15 @@ const Page = () => {
                 </button>
 
                 <h2 className="text-2xl mt-2 mb-2">Posted Messages</h2>
-                
+
+                <div className="space-y-2">
+                    {messages.map((message, index) => (
+                        <div key={index} className="border rounded-md p-2 break-words">
+                            {message.message}
+                        </div>
+                    ))}
+                </div>
+
             </div>
         </div>
     );
